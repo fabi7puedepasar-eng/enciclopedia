@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Code Encyclopedia - Ultra Instinto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS para temas */
+        :root {
+            --goku-primary: #1e3c72;
+            --goku-secondary: #2a5298;
+            --goku-accent: #ff6b35;
+            --goku-glow: #ffd700;
+            --goku-aura: rgba(255, 215, 0, 0.3);
+            
+            --vegeta-primary: #4a235a;
+            --vegeta-secondary: #6c3483;
+            --vegeta-accent: #e74c3c;
+            --vegeta-glow: #8e44ad;
+            --vegeta-aura: rgba(142, 68, 173, 0.3);
+            
+            --gogeta-primary: #154360;
+            --gogeta-secondary: #1f618d;
+            --gogeta-accent: #ff8c00;
+            --gogeta-glow: #00bfff;
+            --gogeta-aura: rgba(0, 191, 255, 0.3);
+            
+            --current-primary: var(--goku-primary);
+            --current-secondary: var(--goku-secondary);
+            --current-accent: var(--goku-accent);
+            --current-glow: var(--goku-glow);
+            --current-aura: var(--goku-aura);
+        }
+
+        /* Estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            font-family: 'Rajdhani', 'Arial Black', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--current-primary) 0%, var(--current-secondary) 50%, var(--current-accent) 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo animado con Goku Ultra Instinto */
+        .dbz-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            background: url('https://i.imgur.com/KYjQa3G.gif') center/cover no-repeat;
+        }
+
+        /* Cursor personalizado - Esfera del Dragón */
+        .dragon-ball-cursor {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            pointer-events: none;
+            z-index: 9999;
+            background: url('https://i.imgur.com/6Q6W4yS.png') center/contain no-repeat;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s;
+        }
+
+        .cursor-aura {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--current-aura) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.3; }
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Encabezado */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--current-accent);
+            text-shadow: 3px 3px 0px var(--current-primary), -1px -1px 0px #fff;
+            margin: 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--current-glow);
+            margin: 10px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .energy-aura {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--current-aura) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Controles de música y tema */
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid var(--current-accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .control-btn:hover {
+            background: var(--current-accent);
+            transform: scale(1.1);
+        }
+
+        .theme-selector {
+            position: relative;
+        }
+
+        .theme-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--current-accent);
+        }
+
+        .theme-menu.show {
+            display: flex;
+        }
+
+        .theme-option {
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: none;
+            transition: all 0.3s ease;
+        }
+
+        .theme-option:hover {
+            background: var(--current-accent);
+        }
+
+        /* Navegación */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, var(--current-accent), var(--current-glow));
+            border: 3px solid var(--current-primary);
+            color: white;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: none;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            background: linear-gradient(45deg, var(--current-glow), var(--current-accent));
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, var(--current-primary), var(--current-secondary));
+            border-color: var(--current-accent);
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Secciones */
+        .section {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,107,53,0.3);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Búsqueda y filtros */
+        .search-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .search-input {
+            width: 60%;
+            max-width: 400px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 3px solid var(--current-accent);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.9);
+            color: var(--current-primary);
+            font-weight: bold;
+            cursor: none;
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--current-secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: none;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(45deg, var(--current-accent), var(--current-glow));
+            border-color: var(--current-glow);
+        }
+
+        /* Grid de lenguajes */
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .language-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+            border: 2px solid var(--current-accent);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255,107,53,0.3);
+            border-color: var(--current-glow);
+        }
+
+        .language-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--current-accent), var(--current-glow));
+        }
+
+        .language-logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            display: block;
+            border-radius: 10px;
+            background: white;
+            padding: 5px;
+        }
+
+        .language-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--current-glow);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .popularity-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .popularity-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--current-accent), var(--current-glow));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .language-details {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+
+        .language-details.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        .detail-item {
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .youtube-link {
+            color: var(--current-accent);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .youtube-link:hover {
+            color: var(--current-glow);
+        }
+
+        /* IA Chat */
+        .chat-container {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid var(--current-accent);
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .user-message {
+            background: rgba(30, 60, 114, 0.5);
+            margin-left: auto;
+        }
+
+        .ai-message {
+            background: rgba(255, 107, 53, 0.3);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 2px solid var(--current-accent);
+            background: rgba(255,255,255,0.9);
+            color: var(--current-primary);
+        }
+
+        .chat-input button {
+            background: var(--current-accent);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: none;
+            transition: all 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: var(--current-glow);
+        }
+
+        /* Juego de relaciones */
+        .matching-game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .matching-column {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .matching-item {
+            background: linear-gradient(45deg, var(--current-secondary), var(--current-primary));
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: none;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .matching-item:hover {
+            border-color: var(--current-accent);
+            transform: translateX(5px);
+        }
+
+        .matching-item.selected {
+            border-color: var(--current-glow);
+            background: linear-gradient(45deg, var(--current-accent), var(--current-glow));
+        }
+
+        /* Quiz */
+        .game-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: linear-gradient(45deg, var(--current-primary), var(--current-secondary));
+            padding: 15px 20px;
+            border-radius: 15px;
+            border: 2px solid var(--current-accent);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--current-glow);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .question-container {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px solid var(--current-accent);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--current-glow);
+        }
+
+        .answer-btn {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 15px;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border: 2px solid var(--current-secondary);
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: none;
+            transition: all 0.3s ease;
+        }
+
+        .answer-btn:hover {
+            background: linear-gradient(45deg, var(--current-accent), var(--current-glow));
+            border-color: var(--current-glow);
+        }
+
+        /* Game Over */
+        .game-over-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: bloodSplash 2s ease-out;
+        }
+
+        @keyframes bloodSplash {
+            0% { background: rgba(255,0,0,0.1); }
+            50% { background: rgba(139,0,0,0.8); transform: scale(1.1); }
+            100% { background: rgba(139,0,0,0.95); transform: scale(1); }
+        }
+
+        .game-over-content {
+            text-align: center;
+            color: white;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .matching-game {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-input {
+                width: 90%;
+            }
+            
+            .language-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="dbz-background"></div>
+    
+    <!-- Cursor personalizado -->
+    <div class="dragon-ball-cursor"></div>
+    <div class="cursor-aura"></div>
+    
+    <!-- Controles -->
+    <div class="controls">
+        <button class="control-btn" id="musicToggle">
+            <i class="fas fa-music"></i>
+        </button>
+        <div class="theme-selector">
+            <button class="control-btn" id="themeToggle">
+                <i class="fas fa-palette"></i>
+            </button>
+            <div class="theme-menu" id="themeMenu">
+                <div class="theme-option" data-theme="goku">Goku</div>
+                <div class="theme-option" data-theme="vegeta">Vegeta</div>
+                <div class="theme-option" data-theme="gogeta">Gogeta</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio para música de fondo -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundboard.com/handler/DownLoadTrack.ashx?cliptitle=Cha+La+Head+Cha+La&filename=13/13273_20210629212331_mp3.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <header class="header">
+            <div class="energy-aura"></div>
+            <h1 class="main-title">DRAGON CODE ENCYCLOPEDIA</h1>
+            <p class="subtitle">La enciclopedia definitiva de lenguajes de programación - ¡Modo Ultra Instinto!</p>
+        </header>
+        
+        <nav class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('encyclopedia')">
+                <i class="fas fa-book"></i> Enciclopedia
+            </button>
+            <button class="nav-btn" onclick="showSection('ai-chat')">
+                <i class="fas fa-robot"></i> Asistente IA
+            </button>
+            <button class="nav-btn" onclick="showSection('matching')">
+                <i class="fas fa-puzzle-piece"></i> Juego de Relaciones
+            </button>
+            <button class="nav-btn" onclick="showSection('quiz')">
+                <i class="fas fa-bolt"></i> Batalla de Conocimiento
+            </button>
+            <button class="nav-btn" onclick="showSection('stats')">
+                <i class="fas fa-chart-bar"></i> Estadísticas
+            </button>
+        </nav>
+        
+        <!-- Sección Enciclopedia -->
+        <section id="encyclopedia" class="section active">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="🔍 Buscar lenguaje de programación..." oninput="filterLanguages(this.value)">
+            </div>
+            <div class="category-filter">
+                <button class="filter-btn active" onclick="filterByCategory('all')">Todos</button>
+                <button class="filter-btn" onclick="filterByCategory('web')">Web</button>
+                <button class="filter-btn" onclick="filterByCategory('mobile')">Móvil</button>
+                <button class="filter-btn" onclick="filterByCategory('data')">Datos</button>
+                <button class="filter-btn" onclick="filterByCategory('system')">Sistemas</button>
+                <button class="filter-btn" onclick="filterByCategory('game')">Juegos</button>
+            </div>
+            <div class="language-grid" id="languageGrid">
+                <!-- Los lenguajes se cargarán aquí dinámicamente -->
+            </div>
+        </section>
+        
+        <!-- Sección Chat IA -->
+        <section id="ai-chat" class="section">
+            <h2 style="text-align: center; color: var(--current-glow); font-size: 2rem;">
+                <i class="fas fa-robot"></i> Asistente de Programación
+            </h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Pregúntame cualquier cosa sobre programación, lenguajes, frameworks, etc.
+            </p>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        ¡Hola! Soy tu asistente de programación. ¿En qué puedo ayudarte hoy?
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Escribe tu pregunta...">
+                    <button onclick="sendMessage()">Enviar</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección Juego de Relaciones -->
+        <section id="matching" class="section">
+            <h2 style="text-align: center; color: var(--current-glow); font-size: 2rem;">
+                <i class="fas fa-puzzle-piece"></i> Juego de Relaciones
+            </h2>
+            <p style="text-align: center; margin-bottom: 30px;">
+                Conecta cada lenguaje con su uso principal
+            </p>
+            <div class="matching-game">
+                <div class="matching-column">
+                    <h3 style="color: var(--current-accent); text-align: center;">Lenguajes</h3>
+                    <div id="languageColumn"></div>
+                </div>
+                <div class="matching-column">
+                    <h3 style="color: var(--current-accent); text-align: center;">Usos</h3>
+                    <div id="usageColumn"></div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="nav-btn" onclick="resetMatching()">
+                    <i class="fas fa-redo"></i> Nuevo Juego
+                </button>
+                <div id="matchingScore" style="margin-top: 15px; font-size: 1.2rem; color: var(--current-glow);"></div>
+            </div>
+        </section>
+        
+        <!-- Sección Quiz -->
+        <section id="quiz" class="section">
+            <div class="game-container">
+                <h2 style="color: var(--current-glow); font-size: 2rem;" id="gameTitle">
+                    <i class="fas fa-bolt"></i> Batalla de Conocimiento
+                </h2>
+                <p style="margin-bottom: 30px;">
+                    Un extraño en el metro te desafía... ¡Responde correctamente para ganar Zenis!
+                </p>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="zenisCount">0</div>
+                        <div class="stat-label">💰 Zenis</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="currentStreak">0</div>
+                        <div class="stat-label">🔥 Racha</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="wrongAnswers">0</div>
+                        <div class="stat-label">❌ Errores</div>
+                    </div>
+                </div>
+                <div class="question-container" id="questionContainer">
+                    <div class="question-text" id="questionText">
+                        ¡Presiona "Comenzar" para iniciar tu aventura!
+                    </div>
+                    <div id="answersContainer"></div>
+                    <button class="nav-btn" id="startBtn" onclick="startQuiz()">
+                        <i class="fas fa-play"></i> Comenzar Batalla
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección Estadísticas -->
+        <section id="stats" class="section">
+            <h2 style="text-align: center; color: var(--current-glow); font-size: 2rem;">
+                <i class="fas fa-chart-bar"></i> Estadísticas Globales
+            </h2>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalZenis">0</div>
+                    <div class="stat-label">💰 Total Zenis</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="gamesPlayed">0</div>
+                    <div class="stat-label">🎮 Partidas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="bestStreak">0</div>
+                    <div class="stat-label">🏆 Mejor Racha</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="nav-btn" onclick="resetStats()">
+                    <i class="fas fa-trash"></i> Reiniciar Estadísticas
+                </button>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Pantalla Game Over -->
+    <div class="game-over-screen" id="gameOverScreen">
+        <div class="game-over-content">
+            <h2>💀 GAME OVER 💀</h2>
+            <p>El extraño te disparó...</p>
+            <p style="font-size: 1.2rem; margin-top: 20px;">
+                Zenis ganados: <span id="finalZenis">0</span>
+            </p>
+            <button class="nav-btn" onclick="closeGameOver()" style="margin-top: 20px;">
+                <i class="fas fa-redo"></i> Volver a la Enciclopedia
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de lenguajes de programación con información oficial
+        const programmingLanguages = [
+            {
+                name: "JavaScript",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png",
+                popularity: 95,
+                category: "web",
+                description: "Lenguaje de programación interpretado, dialecto del estándar ECMAScript. Se utiliza principalmente para desarrollo web frontend.",
+                careers: ["Desarrollador Web", "Full Stack Developer", "Frontend Developer"],
+                workAreas: ["Desarrollo Web", "Aplicaciones Móviles", "Servidores", "Desktop Apps"],
+                youtubeLink: "https://www.youtube.com/watch?v=W6NZfCO5SIk",
+                yearCreated: 1995,
+                creator: "Brendan Eich",
+                paradigm: "Multi-paradigma",
+                typing: "Dinámico",
+                officialAchievements: ["Estándar web más utilizado", "Lenguaje más popular según Stack Overflow desde 2014"]
+            },
+            {
+                name: "Python",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg",
+                popularity: 92,
+                category: "data",
+                description: "Lenguaje de programación interpretado de alto nivel y propósito general. Conocido por su sintaxis clara y legible.",
+                careers: ["Data Scientist", "Backend Developer", "Machine Learning Engineer"],
+                workAreas: ["Ciencia de Datos", "Inteligencia Artificial", "Desarrollo Web", "Automatización"],
+                youtubeLink: "https://www.youtube.com/watch?v=rfscVS0vtbw",
+                yearCreated: 1991,
+                creator: "Guido van Rossum",
+                paradigm: "Multi-paradigma",
+                typing: "Dinámico",
+                officialAchievements: ["Lenguaje más popular según IEEE Spectrum (2021)", "Ampliamente utilizado en ciencia de datos y IA"]
+            },
+            {
+                name: "Java",
+                logo: "https://upload.wikimedia.org/wikipedia/en/3/30/Java_programming_language_logo.svg",
+                popularity: 88,
+                category: "system",
+                description: "Lenguaje de programación orientado a objetos diseñado para tener las menos dependencias de implementación posibles.",
+                careers: ["Desarrollador Java", "Arquitecto de Software", "Backend Developer"],
+                workAreas: ["Aplicaciones Empresariales", "Android", "Sistemas Distribuidos", "Web Services"],
+                youtubeLink: "https://www.youtube.com/watch?v=eIrMbAQSU34",
+                yearCreated: 1995,
+                creator: "James Gosling",
+                paradigm: "Orientado a objetos",
+                typing: "Estático",
+                officialAchievements: ["Lenguaje más utilizado en aplicaciones empresariales", "Base del sistema Android"]
+            },
+            {
+                name: "C++",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg",
+                popularity: 85,
+                category: "system",
+                description: "Lenguaje de programación diseñado como extensión del lenguaje C, con mecanismos de manipulación de objetos.",
+                careers: ["Desarrollador de Sistemas", "Game Developer", "Embedded Systems Engineer"],
+                workAreas: ["Sistemas Operativos", "Videojuegos", "Sistemas Embebidos", "Aplicaciones de Alto Rendimiento"],
+                youtubeLink: "https://www.youtube.com/watch?v=vLnPwxZdW4Y",
+                yearCreated: 1985,
+                creator: "Bjarne Stroustrup",
+                paradigm: "Multi-paradigma",
+                typing: "Estático",
+                officialAchievements: ["Utilizado en sistemas operativos como Windows y Linux", "Lenguaje base para motores de juegos como Unreal"]
+            },
+            {
+                name: "C#",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/4/4f/Csharp_Logo.png",
+                popularity: 82,
+                category: "system",
+                description: "Lenguaje de programación multiparadigma desarrollado por Microsoft que combina principios de C++ y Java.",
+                careers: ["Desarrollador .NET", "Full Stack Developer", "Software Engineer"],
+                workAreas: ["Aplicaciones Windows", "Desarrollo Web", "Aplicaciones Móviles", "Juegos Unity"],
+                youtubeLink: "https://www.youtube.com/watch?v=GhQdlIFylQ8",
+                yearCreated: 2000,
+                creator: "Microsoft",
+                paradigm: "Multi-paradigma",
+                typing: "Estático",
+                officialAchievements: ["Lenguaje principal para desarrollo en .NET", "Utilizado en el motor de videojuegos Unity"]
+            },
+            {
+                name: "PHP",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg",
+                popularity: 78,
+                category: "web",
+                description: "Lenguaje de programación de uso general especialmente adecuado para desarrollo web.",
+                careers: ["Desarrollador Web", "Backend Developer", "Full Stack Developer"],
+                workAreas: ["Desarrollo Web", "CMS", "E-commerce", "APIs REST"],
+                youtubeLink: "https://www.youtube.com/watch?v=OK_JCtrrv-c",
+                yearCreated: 1995,
+                creator: "Rasmus Lerdorf",
+                paradigm: "Multi-paradigma",
+                typing: "Dinámico",
+                officialAchievements: ["Potencia el 78% de todos los sitios web", "Lenguaje base de WordPress, la plataforma CMS más popular"]
+            },
+            {
+                name: "Swift",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift_logo.svg",
+                popularity: 75,
+                category: "mobile",
+                description: "Lenguaje de programación multiparadigma creado por Apple para desarrollo en iOS, macOS, watchOS y tvOS.",
+                careers: ["iOS Developer", "Mobile App Developer", "macOS Developer"],
+                workAreas: ["Aplicaciones iOS", "Aplicaciones macOS", "Apple Watch Apps", "Apple TV Apps"],
+                youtubeLink: "https://www.youtube.com/watch?v=Ulp1Kimblg0",
+                yearCreated: 2014,
+                creator: "Apple Inc.",
+                paradigm: "Multi-paradigma",
+                typing: "Estático",
+                officialAchievements: ["Lenguaje oficial para desarrollo en el ecosistema Apple", "Diseñado para ser seguro y rápido"]
+            },
+            {
+                name: "Kotlin",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/74/Kotlin_Icon.png",
+                popularity: 72,
+                category: "mobile",
+                description: "Lenguaje de programación de tipado estático que funciona sobre la Máquina Virtual de Java.",
+                careers: ["Android Developer", "Backend Developer", "Mobile App Developer"],
+                workAreas: ["Desarrollo Android", "Desarrollo Web", "Aplicaciones Multiplataforma", "Backend"],
+                youtubeLink: "https://www.youtube.com/watch?v=F9UC9DY-vIU",
+                yearCreated: 2011,
+                creator: "JetBrains",
+                paradigm: "Multi-paradigma",
+                typing: "Estático",
+                officialAchievements: ["Lenguaje oficial para desarrollo Android desde 2017", "Compatible al 100% con Java"]
+            },
+            {
+                name: "Go",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/0/05/Go_Logo_Blue.svg",
+                popularity: 70,
+                category: "system",
+                description: "Lenguaje de programación concurrente y compilado inspirado en la sintaxis de C.",
+                careers: ["Backend Developer", "DevOps Engineer", "Cloud Engineer"],
+                workAreas: ["Microservicios", "Cloud Computing", "Sistemas Distribuidos", "DevOps"],
+                youtubeLink: "https://www.youtube.com/watch?v=YS4e4q9oBaU",
+                yearCreated: 2009,
+                creator: "Google",
+                paradigm: "Concurrente",
+                typing: "Estático",
+                officialAchievements: ["Desarrollado por Google para sistemas escalables", "Utilizado en Docker, Kubernetes y otras herramientas cloud"]
+            },
+            {
+                name: "Rust",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Rust_programming_language_black_logo.svg",
+                popularity: 68,
+                category: "system",
+                description: "Lenguaje de programación multiparadigma que se enfoca en la seguridad, velocidad y concurrencia.",
+                careers: ["Systems Programmer", "Backend Developer", "Blockchain Developer"],
+                workAreas: ["Sistemas Operativos", "Blockchain", "WebAssembly", "Sistemas de Alto Rendimiento"],
+                youtubeLink: "https://www.youtube.com/watch?v=zF34dRivLOw",
+                yearCreated: 2010,
+                creator: "Mozilla",
+                paradigm: "Multi-paradigma",
+                typing: "Estático",
+                officialAchievements: ["Lenguaje más amado según Stack Overflow durante 6 años consecutivos", "Utilizado en el navegador Firefox y proyectos de Mozilla"]
+            },
+            {
+                name: "TypeScript",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Typescript_logo_2020.svg",
+                popularity: 85,
+                category: "web",
+                description: "Superset de JavaScript que añade tipado estático y otras características.",
+                careers: ["Frontend Developer", "Full Stack Developer", "Software Engineer"],
+                workAreas: ["Desarrollo Web", "Aplicaciones Node.js", "Frameworks Frontend", "APIs"],
+                youtubeLink: "https://www.youtube.com/watch?v=BwuLxPH8IDs",
+                yearCreated: 2012,
+                creator: "Microsoft",
+                paradigm: "Multi-paradigma",
+                typing: "Estático",
+                officialAchievements: ["Adoptado por grandes frameworks como Angular", "Mejora la mantenibilidad de proyectos JavaScript"]
+            },
+            {
+                name: "Ruby",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/73/Ruby_logo.svg",
+                popularity: 65,
+                category: "web",
+                description: "Lenguaje de programación interpretado, reflexivo y orientado a objetos.",
+                careers: ["Ruby Developer", "Full Stack Developer", "Backend Developer"],
+                workAreas: ["Desarrollo Web", "Ruby on Rails", "Scripting", "DevOps"],
+                youtubeLink: "https://www.youtube.com/watch?v=t_ispmWmdjY",
+                yearCreated: 1995,
+                creator: "Yukihiro Matsumoto",
+                paradigm: "Multi-paradigma",
+                typing: "Dinámico",
+                officialAchievements: ["Base del framework Ruby on Rails", "Enfocado en la productividad del desarrollador"]
+            },
+            {
+                name: "Dart",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Dart-logo.png",
+                popularity: 62,
+                category: "mobile",
+                description: "Lenguaje de programación optimizado para aplicaciones multiplataforma.",
+                careers: ["Flutter Developer", "Mobile App Developer", "Cross-platform Developer"],
+                workAreas: ["Flutter Apps", "Aplicaciones Móviles", "Desarrollo Web", "Desktop Apps"],
+                youtubeLink: "https://www.youtube.com/watch?v=Ej_Pcr4uC2Q",
+                yearCreated: 2011,
+                creator: "Google",
+                paradigm: "Orientado a objetos",
+                typing: "Estático",
+                officialAchievements: ["Lenguaje base de Flutter, el framework de Google para apps multiplataforma"]
+            }
+        ];
+
+        // Variables globales
+        let currentQuestionIndex = 0;
+        let selectedLanguage = null;
+        let selectedUsage = null;
+        let matchingScore = 0;
+        let matchedPairs = [];
+        let gameStats = {
+            zenis: 0,
+            streak: 0,
+            wrongAnswers: 0,
+            totalZenis: 0,
+            gamesPlayed: 0,
+            bestStreak: 0
+        };
+
+        // Datos para el juego de relaciones
+        const matchingData = [
+            { language: "JavaScript", usage: "Desarrollo Web Frontend" },
+            { language: "Python", usage: "Ciencia de Datos" },
+            { language: "Swift", usage: "Aplicaciones iOS" },
+            { language: "Java", usage: "Aplicaciones Empresariales" },
+            { language: "C++", usage: "Videojuegos AAA" },
+            { language: "PHP", usage: "Desarrollo Web Backend" },
+            { language: "Kotlin", usage: "Desarrollo Android" },
+            { language: "R", usage: "Análisis Estadístico" }
+        ];
+
+        // Preguntas para el quiz
+        const quizQuestions = [
+            {
+                question: "¿Qué lenguaje fue creado por Brendan Eich en 1995?",
+                answers: ["JavaScript", "Java", "Python", "C++"],
+                correct: 0
+            },
+            {
+                question: "¿Cuál es el lenguaje principal para desarrollo iOS?",
+                answers: ["Kotlin", "Java", "Swift", "Objective-C"],
+                correct: 2
+            },
+            {
+                question: "¿Qué lenguaje se usa principalmente para ciencia de datos?",
+                answers: ["JavaScript", "Python", "HTML", "CSS"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es el paradigma principal de Haskell?",
+                answers: ["Orientado a objetos", "Imperativo", "Funcional", "Lógico"],
+                correct: 2
+            },
+            {
+                question: "¿Qué empresa desarrolló Kotlin?",
+                answers: ["Google", "Microsoft", "JetBrains", "Apple"],
+                correct: 2
+            },
+            {
+                question: "¿En qué año se creó Python?",
+                answers: ["1989", "1991", "1995", "1993"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es el lenguaje más usado para desarrollo Android?",
+                answers: ["Swift", "Kotlin", "C#", "Ruby"],
+                correct: 1
+            },
+            {
+                question: "¿Qué lenguaje se ejecuta en la JVM además de Java?",
+                answers: ["Python", "JavaScript", "Scala", "Go"],
+                correct: 2
+            },
+            {
+                question: "¿Cuál es el tipado de JavaScript?",
+                answers: ["Estático", "Dinámico", "Fuerte", "Débil"],
+                correct: 1
+            },
+            {
+                question: "¿Qué lenguaje desarrolló Google para sistemas?",
+                answers: ["Rust", "Go", "Swift", "Kotlin"],
+                correct: 1
+            }
+        ];
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            init();
+            setupCursor();
+            setupMusic();
+            setupThemes();
+        });
+
+        // Inicialización de la aplicación
+        function init() {
+            loadLanguages();
+            setupMatchingGame();
+            loadStats();
+        }
+
+        // Configuración del cursor personalizado
+        function setupCursor() {
+            const cursor = document.querySelector('.dragon-ball-cursor');
+            const aura = document.querySelector('.cursor-aura');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                aura.style.left = e.clientX + 'px';
+                aura.style.top = e.clientY + 'px';
+            });
+        }
+
+        // Configuración de la música
+        function setupMusic() {
+            const musicToggle = document.getElementById('musicToggle');
+            const bgMusic = document.getElementById('bgMusic');
+            let isPlaying = false;
+            
+            musicToggle.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgMusic.pause();
+                    musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                } else {
+                    bgMusic.play().catch(e => console.log("La reproducción automática fue bloqueada"));
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+        }
+
+        // Configuración de los temas
+        function setupThemes() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeMenu = document.getElementById('themeMenu');
+            const themeOptions = document.querySelectorAll('.theme-option');
+            
+            themeToggle.addEventListener('click', () => {
+                themeMenu.classList.toggle('show');
+            });
+            
+            themeOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const theme = option.getAttribute('data-theme');
+                    changeTheme(theme);
+                    themeMenu.classList.remove('show');
+                });
+            });
+            
+            // Cerrar menú al hacer clic fuera
+            document.addEventListener('click', (e) => {
+                if (!themeToggle.contains(e.target) && !themeMenu.contains(e.target)) {
+                    themeMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // Cambiar tema
+        function changeTheme(theme) {
+            const root = document.documentElement;
+            
+            switch(theme) {
+                case 'goku':
+                    root.style.setProperty('--current-primary', 'var(--goku-primary)');
+                    root.style.setProperty('--current-secondary', 'var(--goku-secondary)');
+                    root.style.setProperty('--current-accent', 'var(--goku-accent)');
+                    root.style.setProperty('--current-glow', 'var(--goku-glow)');
+                    root.style.setProperty('--current-aura', 'var(--goku-aura)');
+                    document.querySelector('.dbz-background').style.backgroundImage = "url('https://i.imgur.com/KYjQa3G.gif')";
+                    break;
+                case 'vegeta':
+                    root.style.setProperty('--current-primary', 'var(--vegeta-primary)');
+                    root.style.setProperty('--current-secondary', 'var(--vegeta-secondary)');
+                    root.style.setProperty('--current-accent', 'var(--vegeta-accent)');
+                    root.style.setProperty('--current-glow', 'var(--vegeta-glow)');
+                    root.style.setProperty('--current-aura', 'var(--vegeta-aura)');
+                    document.querySelector('.dbz-background').style.backgroundImage = "url('https://i.imgur.com/7Q3Wc2a.gif')";
+                    break;
+                case 'gogeta':
+                    root.style.setProperty('--current-primary', 'var(--gogeta-primary)');
+                    root.style.setProperty('--current-secondary', 'var(--gogeta-secondary)');
+                    root.style.setProperty('--current-accent', 'var(--gogeta-accent)');
+                    root.style.setProperty('--current-glow', 'var(--gogeta-glow)');
+                    root.style.setProperty('--current-aura', 'var(--gogeta-aura)');
+                    document.querySelector('.dbz-background').style.backgroundImage = "url('https://i.imgur.com/9XqW2yR.gif')";
+                    break;
+            }
+        }
+
+        // Funciones de navegación
+        function showSection(sectionName) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Actualizar botones de navegación
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Funciones de la enciclopedia
+        function loadLanguages() {
+            const grid = document.getElementById('languageGrid');
+            grid.innerHTML = '';
+
+            programmingLanguages.forEach(lang => {
+                const card = createLanguageCard(lang);
+                grid.appendChild(card);
+            });
+        }
+
+        function createLanguageCard(lang) {
+            const card = document.createElement('div');
+            card.className = 'language-card';
+            card.dataset.category = lang.category;
+            card.dataset.name = lang.name.toLowerCase();
+
+            card.innerHTML = `
+                <img src="${lang.logo}" alt="${lang.name} logo" class="language-logo">
+                <div class="language-name">${lang.name}</div>
+                <div class="popularity-bar">
+                    <div class="popularity-fill" style="width: ${lang.popularity}%"></div>
+                </div>
+                <div style="text-align: center; margin: 10px 0; color: var(--current-glow);">
+                    Popularidad: ${lang.popularity}%
+                </div>
+                <div class="language-details" id="details-${lang.name}">
+                    <div class="detail-item">
+                        <strong>Año:</strong> <span>${lang.yearCreated}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Creador:</strong> <span>${lang.creator}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Paradigma:</strong> <span>${lang.paradigm}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Tipado:</strong> <span>${lang.typing}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Descripción:</strong> <span>${lang.description}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Carreras:</strong> <span>${lang.careers.join(', ')}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Áreas de trabajo:</strong> <span>${lang.workAreas.join(', ')}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Logros oficiales:</strong> <span>${lang.officialAchievements.join('; ')}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Tutorial:</strong> 
+                        <a href="${lang.youtubeLink}" target="_blank" rel="noopener noreferrer" class="youtube-link">
+                            Ver en YouTube
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            card.addEventListener('click', () => {
+                const details = document.getElementById(`details-${lang.name}`);
+                details.classList.toggle('show');
+            });
+
+            return card;
+        }
+
+        function filterLanguages(searchTerm) {
+            const cards = document.querySelectorAll('.language-card');
+            const term = searchTerm.toLowerCase();
+
+            cards.forEach(card => {
+                const name = card.dataset.name;
+                if (name.includes(term)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterByCategory(category) {
+            const cards = document.querySelectorAll('.language-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Actualizar botones activos
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Funciones del chat IA
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            // Agregar mensaje del usuario
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user-message';
+            userMessage.textContent = message;
+            messages.appendChild(userMessage);
+            
+            // Limpiar input
+            input.value = '';
+            
+            // Simular respuesta de IA (en un caso real, aquí se conectaría a una API)
+            setTimeout(() => {
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai-message';
+                aiMessage.textContent = generateAIResponse(message);
+                messages.appendChild(aiMessage);
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+            
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            const responses = [
+                "¡Interesante pregunta! En programación, eso depende del contexto y del lenguaje que estés utilizando.",
+                "Hay varias formas de abordar ese problema. ¿Has considerado usar patrones de diseño?",
+                "Esa es una característica avanzada. Te recomiendo revisar la documentación oficial para más detalles.",
+                "En mi experiencia, la mejor práctica para eso es seguir los principios de código limpio.",
+                "Eso varía según el lenguaje. ¿Podrías especificar en qué lenguaje estás trabajando?",
+                "¡Excelente pregunta! Ese concepto es fundamental para entender la programación moderna.",
+                "Para optimizar eso, podrías considerar algoritmos más eficientes o estructuras de datos especializadas.",
+                "Esa funcionalidad está disponible en la mayoría de lenguajes modernos, pero la implementación puede variar."
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Funciones del juego de relaciones
+        function setupMatchingGame() {
+            const languageColumn = document.getElementById('languageColumn');
+            const usageColumn = document.getElementById('usageColumn');
+
+            // Mezclar los datos
+            const shuffledLanguages = [...matchingData].sort(() => Math.random() - 0.5);
+            const shuffledUsages = [...matchingData].sort(() => Math.random() - 0.5);
+
+            languageColumn.innerHTML = '';
+            usageColumn.innerHTML = '';
+
+            shuffledLanguages.forEach((item, index) => {
+                const langItem = document.createElement('div');
+                langItem.className = 'matching-item';
+                langItem.textContent = item.language;
+                langItem.dataset.id = item.language;
+                langItem.addEventListener('click', () => selectLanguage(langItem));
+                languageColumn.appendChild(langItem);
+            });
+
+            shuffledUsages.forEach((item, index) => {
+                const usageItem = document.createElement('div');
+                usageItem.className = 'matching-item';
+                usageItem.textContent = item.usage;
+                usageItem.dataset.id = item.language;
+                usageItem.addEventListener('click', () => selectUsage(usageItem));
+                usageColumn.appendChild(usageItem);
+            });
+
+            matchingScore = 0;
+            matchedPairs = [];
+            updateMatchingScore();
+        }
+
+        function selectLanguage(element) {
+            // Limpiar selección anterior
+            document.querySelectorAll('#languageColumn .matching-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+
+            element.classList.add('selected');
+            selectedLanguage = element;
+            checkMatch();
+        }
+
+        function selectUsage(element) {
+            // Limpiar selección anterior
+            document.querySelectorAll('#usageColumn .matching-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+
+            element.classList.add('selected');
+            selectedUsage = element;
+            checkMatch();
+        }
+
+        function checkMatch() {
+            if (selectedLanguage && selectedUsage) {
+                if (selectedLanguage.dataset.id === selectedUsage.dataset.id) {
+                    // ¡Coincidencia correcta!
+                    selectedLanguage.style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+                    selectedUsage.style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+                    selectedLanguage.style.pointerEvents = 'none';
+                    selectedUsage.style.pointerEvents = 'none';
+                    
+                    matchingScore += 100;
+                    matchedPairs.push(selectedLanguage.dataset.id);
+                    
+                    if (matchedPairs.length === matchingData.length) {
+                        setTimeout(() => {
+                            alert('¡Felicidades! Has completado todas las relaciones. ¡Ganaste 500 Zenis bonus!');
+                            updateZenis(500);
+                        }, 500);
+                    }
+                } else {
+                    // Coincidencia incorrecta
+                    selectedLanguage.style.background = 'linear-gradient(45deg, #f44336, #d32f2f)';
+                    selectedUsage.style.background = 'linear-gradient(45deg, #f44336, #d32f2f)';
+                    
+                    setTimeout(() => {
+                        selectedLanguage.style.background = '';
+                        selectedUsage.style.background = '';
+                        selectedLanguage.classList.remove('selected');
+                        selectedUsage.classList.remove('selected');
+                    }, 1000);
+                }
+
+                selectedLanguage = null;
+                selectedUsage = null;
+                updateMatchingScore();
+            }
+        }
+
+        function updateMatchingScore() {
+            document.getElementById('matchingScore').textContent = `Puntuación: ${matchingScore} puntos`;
+        }
+
+        function resetMatching() {
+            setupMatchingGame();
+        }
+
+        // Funciones del quiz
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            gameStats.zenis = 0;
+            gameStats.streak = 0;
+            gameStats.wrongAnswers = 0;
+            updateGameStats();
+            showNextQuestion();
+            document.getElementById('startBtn').style.display = 'none';
+        }
+
+        function showNextQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                // Reiniciar preguntas
+                currentQuestionIndex = 0;
+            }
+
+            const question = quizQuestions[currentQuestionIndex];
+            document.getElementById('questionText').textContent = question.question;
+            
+            const answersContainer = document.getElementById('answersContainer');
+            answersContainer.innerHTML = '';
+
+            question.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = answer;
+                button.addEventListener('click', () => checkAnswer(index, question.correct));
+                answersContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex, correctIndex) {
+            const buttons = document.querySelectorAll('.answer-btn');
+            
+            if (selectedIndex === correctIndex) {
+                // Respuesta correcta
+                buttons[selectedIndex].style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+                gameStats.zenis += 100 + (gameStats.streak * 10);
+                gameStats.streak++;
+                gameStats.wrongAnswers = 0;
+                
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    showNextQuestion();
+                }, 1500);
+            } else {
+                // Respuesta incorrecta
+                buttons[selectedIndex].style.background = 'linear-gradient(45deg, #f44336, #d32f2f)';
+                buttons[correctIndex].style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+                
+                gameStats.wrongAnswers++;
+                gameStats.streak = 0;
+                
+                if (gameStats.wrongAnswers >= 2) {
+                    setTimeout(() => {
+                        showGameOver();
+                    }, 2000);
+                } else {
+                    setTimeout(() => {
+                        currentQuestionIndex++;
+                        showNextQuestion();
+                    }, 2000);
+                }
+            }
+            
+            updateGameStats();
+        }
+
+        function showGameOver() {
+            document.getElementById('finalZenis').textContent = gameStats.zenis;
+            document.getElementById('gameOverScreen').style.display = 'flex';
+            
+            // Actualizar estadísticas totales
+            updateZenis(gameStats.zenis);
+            updateGamesPlayed();
+            if (gameStats.streak > gameStats.bestStreak) {
+                updateBestStreak(gameStats.streak);
+            }
+            
+            // Efecto de sacudida
+            document.body.style.animation = 'shake 0.5s ease-in-out';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 500);
+        }
+
+        function closeGameOver() {
+            document.getElementById('gameOverScreen').style.display = 'none';
+            document.getElementById('startBtn').style.display = 'block';
+            document.getElementById('questionText').textContent = '¡Presiona "Comenzar" para iniciar tu aventura!';
+            document.getElementById('answersContainer').innerHTML = '';
+            
+            // Resetear stats del juego actual
+            gameStats.zenis = 0;
+            gameStats.streak = 0;
+            gameStats.wrongAnswers = 0;
+            updateGameStats();
+        }
+
+        function updateGameStats() {
+            document.getElementById('zenisCount').textContent = gameStats.zenis;
+            document.getElementById('currentStreak').textContent = gameStats.streak;
+            document.getElementById('wrongAnswers').textContent = gameStats.wrongAnswers;
+        }
+
+        // Funciones de estadísticas
+        function loadStats() {
+            // En una aplicación real, aquí se cargarían las estadísticas desde localStorage o una base de datos
+            gameStats.totalZenis = parseInt(localStorage.getItem('totalZenis')) || 0;
+            gameStats.gamesPlayed = parseInt(localStorage.getItem('gamesPlayed')) || 0;
+            gameStats.bestStreak = parseInt(localStorage.getItem('bestStreak')) || 0;
+            updateStatsDisplay();
+        }
+
+        function updateStatsDisplay() {
+            document.getElementById('totalZenis').textContent = gameStats.totalZenis;
+            document.getElementById('gamesPlayed').textContent = gameStats.gamesPlayed;
+            document.getElementById('bestStreak').textContent = gameStats.bestStreak;
+        }
+
+        function updateZenis(amount) {
+            gameStats.totalZenis += amount;
+            localStorage.setItem('totalZenis', gameStats.totalZenis);
+            updateStatsDisplay();
+        }
+
+        function updateGamesPlayed() {
+            gameStats.gamesPlayed++;
+            localStorage.setItem('gamesPlayed', gameStats.gamesPlayed);
+            updateStatsDisplay();
+        }
+
+        function updateBestStreak(streak) {
+            if (streak > gameStats.bestStreak) {
+                gameStats.bestStreak = streak;
+                localStorage.setItem('bestStreak', gameStats.bestStreak);
+                updateStatsDisplay();
+            }
+        }
+
+        function resetStats() {
+            gameStats.totalZenis = 0;
+            gameStats.gamesPlayed = 0;
+            gameStats.bestStreak = 0;
+            localStorage.setItem('totalZenis', 0);
+            localStorage.setItem('gamesPlayed', 0);
+            localStorage.setItem('bestStreak', 0);
+            updateStatsDisplay();
+        }
+
+        // Permitir enviar mensajes con Enter
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Animación de sacudida para game over
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+                20%, 40%, 60%, 80% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
